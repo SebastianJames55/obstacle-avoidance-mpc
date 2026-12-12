@@ -33,4 +33,4 @@ class Params:
 
     # --- Backup manoeuvres ---
     T_switch: tuple = (30.0, 60.0, 90.0, 120.0, 150.0)   # s, straight-flight durations T_l (0 is B_L, B_R)
-    N_s: int = 40                                  # samples per segment; spacing v*120/40 ≈ 0.47 km < r
+    N_s: int = 40                                  # samples per segment; 
