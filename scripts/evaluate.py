@@ -5,14 +5,14 @@ import bluesky_gym
 from multiprocessing import Pool
 from stable_baselines3 import PPO
 import pickle
+import scienceplots
 
 from safe_rl.rl.wrapper import SafeEnv
 from safe_rl.geometry import latlon_to_xy, hdg_to_psi
 
-import scienceplots          
 
 use_pilot = False                 # True: goal-seeking pilot, False: trained PPO
-replot_only = True               # True: load saved episodes and only redraw the figures
+replot_only = False               # True: load saved episodes and only redraw the figures
 model_path = "results/ppo_duration_list"
 n_episodes = 100
 first_seed = 1000
@@ -76,6 +76,7 @@ def plot_episodes(eps, prefix, max_plots=6):
     """One figure per episode, same size and same axes box for all."""
     style = ["science", "ieee", {"savefig.bbox": "standard"}]
     with plt.style.context(style):
+        plt.rcParams["text.usetex"] = False
         for ep in eps[:max_plots]:
             fig = plt.figure(figsize=(1.7, 1.7))
             ax = fig.add_axes([0.26, 0.22, 0.70, 0.74])     # left, bottom, width, height as fractions of the figure

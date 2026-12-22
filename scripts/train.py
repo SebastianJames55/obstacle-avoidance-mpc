@@ -7,7 +7,9 @@ from stable_baselines3.common.callbacks import BaseCallback
 from stable_baselines3.common.logger import configure
 from stable_baselines3.common.vec_env import SubprocVecEnv, VecMonitor
 from safe_rl.rl.wrapper import SafeEnv
-import scienceplots          
+import scienceplots
+
+train = False
 
 def make_env():
     bluesky_gym.register_envs()
@@ -30,6 +32,7 @@ def plot_training(run):
     x = log["time/total_timesteps"] / 1000
     reached = log["safety/reached"]
     with plt.style.context(["science", "ieee"]):
+        plt.rcParams["text.usetex"] = False
         # 1. mean episode return
         fig, ax = plt.subplots(figsize=(3.5, 2.5))
         ax.plot(x, log["rollout/ep_rew_mean"])
@@ -48,11 +51,12 @@ def plot_training(run):
         plt.close(fig)
 
 if __name__ == "__main__":
-    # n_envs = 8
-    # run = "results/ppo_duration_list"                                     # one name for model, log and plot
-    # env = VecMonitor(SubprocVecEnv([make_env for i in range(n_envs)]))
-    # model = PPO("MlpPolicy", env, n_steps=2048 // n_envs, verbose=1, seed=0, gamma=0.999)
-    # model.set_logger(configure(run + "_log", ["stdout", "csv"]))          # terminal as before, plus progress.csv
-    # model.learn(total_timesteps=80_000, callback=SafetyLogger())
-    # model.save(run)
+    if train:
+        n_envs = 8
+        run = "results/ppo_duration_list"                                     # one name for model, log and plot
+        env = VecMonitor(SubprocVecEnv([make_env for i in range(n_envs)]))
+        model = PPO("MlpPolicy", env, n_steps=2048 // n_envs, verbose=1, seed=0, gamma=0.999)
+        model.set_logger(configure(run + "_log", ["stdout", "csv"]))          # terminal as before, plus progress.csv
+        model.learn(total_timesteps=80_000, callback=SafetyLogger())
+        model.save(run)
     plot_training("results/ppo_duration_list")
